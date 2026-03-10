@@ -392,6 +392,57 @@ body {
 }
 
 /* ===========================
+   AI 思考中动画
+   =========================== */
+.ai-thinking-row {
+  animation: pulse-glow 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.dot-anim-inline {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 2px;
+}
+
+.dot-anim-inline .dot {
+  display: inline-block;
+  animation: dot-bounce 1.2s infinite;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--black-accent);
+}
+
+.dot-anim-inline .dot:nth-child(1) { animation-delay: 0s; }
+.dot-anim-inline .dot:nth-child(2) { animation-delay: 0.2s; }
+.dot-anim-inline .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: translateY(0);   opacity: 0.3; }
+  40%           { transform: translateY(-4px); opacity: 1; }
+}
+
+/* AI 信息面板 */
+.ai-info h3 {
+  color: var(--black-accent) !important;
+}
+
+.ai-info p {
+  color: var(--text-muted);
+}
+
+/* 按钮禁用状态 */
+.btn-reset:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ===========================
    棋子SVG样式
    =========================== */
 .piece {
